@@ -1,0 +1,10 @@
+LIBRARY SectorIO
+EXPORTS
+    DmEnumerateDisks      @1
+    DmProbeRange          @2
+    DmProbeSector         @3
+    DmProbeRangeWithDepth @4
+    DmVerifySector        @5
+    DmVerifyRangeWithDepth @6
+    DmQueryDiskMediaTypes  @7
+    DmVerifyRange          @8

@@ -1,0 +1,31 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F4F6F3" TextElement.FontFamily="Inter, Segoe UI" TextElement.FontSize="13"
+      TextElement.Foreground="#1C3532" UseLayoutRounding="True">
+  <Grid Margin="20,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="The executable’s folder is a starting point. Choose the installation folder you want to map."
+               TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <Label Grid.Row="1" Content="Installation _folder" Target="{Binding ElementName=FolderPath}" Padding="0,0,0,5" FontWeight="SemiBold"/>
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBox x:Name="FolderPath" AutomationProperties.Name="Installation folder path" Height="30" Padding="7,0"
+               VerticalContentAlignment="Center" BorderBrush="#BACCC2"/>
+      <Button Grid.Column="1" x:Name="BrowseInstallFolder" Content="_Browse…" Margin="7,0,0,0"
+              Padding="10,4" Background="White" BorderBrush="#BACCC2" AutomationProperties.Name="Browse for installation folder"/>
+    </Grid>
+    <TextBlock Grid.Row="3" Margin="0,8,0,0" Foreground="#546762" TextWrapping="Wrap"
+               Text="Includes files in subfolders on one local NTFS volume. Junctions and symbolic links are skipped."/>
+    <Grid Grid.Row="4" Margin="0,16,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="FolderPathHint" Margin="0,0,10,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#76522F"/>
+      <Button x:Name="CancelInstallFolder" Grid.Column="1" Content="Cancel" IsCancel="True" MinWidth="68"
+              BorderBrush="#BACCC2" Background="White" Padding="12,5" Margin="0,0,8,0"/>
+      <Button x:Name="ConfirmInstallFolder" Grid.Column="2" Content="_Map folder" IsDefault="True" Padding="12,5"
+              Background="#226856" Foreground="White" FontWeight="SemiBold" AutomationProperties.Name="Map the confirmed folder"/>
+    </Grid>
+  </Grid>
+</Grid>

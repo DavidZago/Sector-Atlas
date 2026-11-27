@@ -1,0 +1,152 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+
+  <StackPanel Margin="30,24,30,20">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" x:Name="Refresh" Content="Refresh" BorderBrush="#CEDBD2" Padding="10,5" VerticalAlignment="Center"/>
+      <StackPanel>
+        <TextBlock Text="Physical memory" FontSize="32" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Updated" Style="{DynamicResource SmallLabel}"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Style="{DynamicResource Card}" Margin="0,16,0,0" Padding="16,14">
+      <StackPanel>
+        <UniformGrid Rows="1" Columns="3">
+          <StackPanel><TextBlock Text="Usable RAM" Style="{DynamicResource SmallLabel}"/><TextBlock x:Name="Total" FontWeight="SemiBold" FontSize="19"/></StackPanel>
+          <StackPanel><TextBlock Text="In use" Style="{DynamicResource SmallLabel}"/><TextBlock x:Name="Used" FontWeight="SemiBold" FontSize="19"/></StackPanel>
+          <StackPanel><TextBlock Text="Page size" Style="{DynamicResource SmallLabel}"/><TextBlock x:Name="PageSize" FontWeight="SemiBold" FontSize="19"/></StackPanel>
+        </UniformGrid>
+        <TextBlock x:Name="PoolSizes" Style="{DynamicResource SmallLabel}" Margin="0,8,0,0" TextWrapping="Wrap"
+                   ToolTip="The paged pool can be paged out. The nonpaged pool stays resident."/>
+        <TextBlock x:Name="StatsNotice" Visibility="Collapsed" Margin="0,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}" Margin="0,14,0,0" Padding="16,14">
+      <StackPanel>
+        <DockPanel>
+          <Button x:Name="Back" DockPanel.Dock="Right" BorderBrush="#CEDBD2" Padding="10,5" VerticalAlignment="Center" Content="←  Back"
+                  ToolTip="Return to the previous map (Esc)" AutomationProperties.Name="Back to the previous RAM view" IsEnabled="False"/>
+          <TextBlock Text="Physical page map" Style="{DynamicResource SectionTitle}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock x:Name="MapStatus" Style="{DynamicResource SmallLabel}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+        <Expander x:Name="LayoutEditor" Header="Configure map layout" Margin="0,10,0,0">
+          <Border Background="#F4F7F4" BorderBrush="#D7E0DA" BorderThickness="1" CornerRadius="7" Padding="12,9" Margin="0,5,0,0">
+            <StackPanel>
+              <WrapPanel>
+                <TextBlock Text="Inner tile size" VerticalAlignment="Center" Margin="0,0,9,4"/>
+                <ComboBox x:Name="InnerTileSize" MinWidth="155" Margin="0,0,0,4"
+                          AutomationProperties.Name="Size of an inner RAM tile" ToolTip="Group one or more Windows physical pages in each inner tile"/>
+              </WrapPanel>
+              <TextBlock Style="{DynamicResource SmallLabel}" TextWrapping="Wrap" Margin="0,3,0,9"
+                         Text="Each outer tile opens a middle rectangle. Each middle tile opens an inner rectangle."/>
+              <Grid>
+                <Grid.Resources>
+                  <Style TargetType="TextBox">
+                    <Setter Property="Margin" Value="0,2,9,2"/><Setter Property="Padding" Value="3,2"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="ToolTip" Value="Enter a whole number from 1 to 64"/>
+                  </Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextWrapping" Value="Wrap"/>
+                  </Style>
+                </Grid.Resources>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/><ColumnDefinition Width="55"/><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Layer" Style="{DynamicResource SmallLabel}"/>
+                <TextBlock Grid.Column="1" Text="Rows" Style="{DynamicResource SmallLabel}"/>
+                <TextBlock Grid.Column="2" Text="Columns" Style="{DynamicResource SmallLabel}"/>
+                <TextBlock Grid.Column="3" Text="Full rectangle" Style="{DynamicResource SmallLabel}"/>
+                <TextBlock Grid.Row="1" Text="Outer" Margin="0,0,15,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="OuterRows" AutomationProperties.Name="Outer layer rows"/>
+                <TextBox Grid.Row="1" Grid.Column="2" x:Name="OuterColumns" AutomationProperties.Name="Outer layer columns"/>
+                <TextBlock Grid.Row="1" Grid.Column="3" x:Name="OuterCapacity"/>
+                <TextBlock Grid.Row="2" Text="Middle" Margin="0,0,15,0"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="MiddleRows" AutomationProperties.Name="Middle layer rows"/>
+                <TextBox Grid.Row="2" Grid.Column="2" x:Name="MiddleColumns" AutomationProperties.Name="Middle layer columns"/>
+                <TextBlock Grid.Row="2" Grid.Column="3" x:Name="MiddleCapacity"/>
+                <TextBlock Grid.Row="3" Text="Inner" Margin="0,0,15,0"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="InnerRows" AutomationProperties.Name="Inner layer rows"/>
+                <TextBox Grid.Row="3" Grid.Column="2" x:Name="InnerColumns" AutomationProperties.Name="Inner layer columns"/>
+                <TextBlock Grid.Row="3" Grid.Column="3" x:Name="InnerCapacity"/>
+              </Grid>
+              <TextBlock x:Name="LayoutError" Visibility="Collapsed" Foreground="#904228" TextWrapping="Wrap" Margin="0,6,0,0"/>
+              <Button x:Name="ApplyLayout" Content="Apply layout" Padding="10,5" BorderBrush="#A9C6B9" Background="#FFFFFF"
+                      HorizontalAlignment="Left" Margin="0,7,0,0"/>
+            </StackPanel>
+          </Border>
+        </Expander>
+        <StackPanel x:Name="MapControls" Visibility="Collapsed">
+          <StackPanel>
+            <DockPanel Margin="0,12,0,4">
+              <Border DockPanel.Dock="Left" Background="#E7F2EB" CornerRadius="7" Padding="11,4" Margin="0,0,12,0">
+                <StackPanel>
+                  <TextBlock Text="Per full tile" FontSize="11" Foreground="#42685B"/>
+                  <TextBlock x:Name="RamTileSize" FontSize="23" FontWeight="SemiBold" Foreground="#185744"
+                             AutomationProperties.Name="RAM per full tile"/>
+                </StackPanel>
+              </Border>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="Previous" Content="‹" BorderBrush="#CEDBD2" Padding="10,5" VerticalAlignment="Center" AutomationProperties.Name="Previous page frames" ToolTip="Previous group of page frames"/>
+                <Button x:Name="Next" Content="›" BorderBrush="#CEDBD2" Padding="10,5" VerticalAlignment="Center" Margin="4,0,0,0" AutomationProperties.Name="Next page frames" ToolTip="Next group of page frames"/>
+              </StackPanel>
+              <TextBlock x:Name="MapBounds" Style="{DynamicResource SmallLabel}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </DockPanel>
+            <Grid x:Name="TileViewport">
+              <ListBox x:Name="Tiles" HorizontalAlignment="Left" AutomationProperties.Name="Physical RAM map">
+                <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+                <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+                  <Setter Property="ToolTip" Value="{Binding Description}"/>
+                  <Setter Property="AutomationProperties.Name" Value="{Binding Description}"/>
+                  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                    <Grid Margin="1">
+                      <Border CornerRadius="2" Background="{Binding Fill}"/>
+                      <Border x:Name="Tile" CornerRadius="2" BorderThickness="2" BorderBrush="Transparent"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#698078"/></Trigger>
+                      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#143730"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate></Setter.Value></Setter>
+                </Style></ListBox.ItemContainerStyle>
+              </ListBox>
+            </Grid>
+            <WrapPanel x:Name="Legend" Margin="0,6,0,0"/>
+            <TextBlock x:Name="Inspector" FontFamily="Cascadia Mono, Consolas" Margin="0,9,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+          <WrapPanel Margin="0,10,0,0">
+            <Button x:Name="ZoomIn" Content="Zoom in" Margin="0,0,15,4" BorderBrush="#CEDBD2" Padding="10,5"
+                    ToolTip="Open the selected block (Enter or double-click)"/>
+            <TextBlock Text="Find PFN" VerticalAlignment="Center" Margin="0,0,6,4"/>
+            <TextBox x:Name="PfnInput" Width="115" Padding="5,3" Margin="0,0,0,4" VerticalContentAlignment="Center"
+                     ToolTip="Enter a decimal physical page frame number" AutomationProperties.Name="Decimal page frame number"/>
+            <Button x:Name="Find" Content="Go" Margin="4,0,15,4" BorderBrush="#CEDBD2" Padding="8,5"/>
+            <Button x:Name="Scan" Content="Scan whole RAM" Margin="0,0,5,4" BorderBrush="#A9C6B9" Padding="10,5"
+                    ToolTip="Classify every installed page (Ctrl+Enter)" AutomationProperties.AcceleratorKey="Ctrl+Enter"/>
+            <Button x:Name="CancelScan" Content="Cancel scan" Margin="0,0,0,4" BorderBrush="#CEDBD2" Padding="8,5" Visibility="Collapsed"/>
+          </WrapPanel>
+          <TextBlock x:Name="FindError" Visibility="Collapsed" Margin="0,4,0,0" Foreground="#904228" TextWrapping="Wrap"/>
+          <ProgressBar x:Name="ScanProgress" Margin="0,5,0,0" Height="5" Maximum="1" Visibility="Collapsed"/>
+          <TextBlock x:Name="ScanStatus" Style="{DynamicResource SmallLabel}" TextWrapping="Wrap" Margin="0,5,0,0" Visibility="Collapsed"/>
+          <Expander x:Name="RangePicker" Header="Physical memory ranges" Margin="0,12,0,0">
+            <StackPanel>
+              <ListView x:Name="Ranges" MaxHeight="175" Margin="0,6,0,0" AutomationProperties.Name="Physical memory ranges">
+                <ListView.View><GridView AllowsColumnReorder="False">
+                  <GridViewColumn Header="First PFN" DisplayMemberBinding="{Binding First}" Width="140"/>
+                  <GridViewColumn Header="Last PFN" DisplayMemberBinding="{Binding Last}" Width="140"/>
+                  <GridViewColumn Header="Pages" DisplayMemberBinding="{Binding Count}" Width="140"/>
+                </GridView></ListView.View>
+              </ListView>
+              <Button x:Name="Open" Content="Open selected range" BorderBrush="#CEDBD2" Padding="10,5" HorizontalAlignment="Left" Margin="0,7,0,0"/>
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>
