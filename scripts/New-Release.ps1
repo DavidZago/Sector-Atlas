@@ -21,7 +21,7 @@ try {
     $sourceFiles.AddRange([string[]]$documents)
     foreach ($path in 'Build.ps1','docs\demo\sector-atlas-firefox.mp4',
         'scripts\Build-Native.ps1','scripts\Build-Wpf.ps1','scripts\Initialize-Compiler.ps1',
-        'scripts\Install-Shortcuts.ps1','scripts\Set-CurrentBuild.ps1','scripts\New-Release.ps1',
+        'scripts\Install-Shortcuts.ps1','scripts\Set-CurrentBuild.ps1','scripts\New-Release.ps1','scripts\Write-ReleaseChecksums.ps1',
         'tests\Run-NativeRangeChecks.ps1','tests\Run-PhysicalViewerChecks.ps1','tests\measure_queue_depth.py') {
         $sourceFiles.Add($path)
     }
@@ -76,6 +76,7 @@ try {
     if ([IO.File]::Exists($destination)) {
         [IO.File]::Replace($pending, $destination, [System.Management.Automation.Language.NullString]::Value)
     } else { [IO.File]::Move($pending, $destination) }
+    & (Join-Path $PSScriptRoot 'Write-ReleaseChecksums.ps1') -ArchivePath $destination
     Write-Output "Prepared $destination"
 } finally {
     if ([IO.File]::Exists($pending)) { [IO.File]::Delete($pending) }
